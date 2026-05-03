@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackd — Know it. Grow it.</title>
+<meta name="description" content="High salary. Low net worth. Sound familiar? Stackd tracks your net worth and tells you exactly what to do next. Early access open — 500 spots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0C1A2E;--navy2:#112240;--navy3:#1D3A6E;
+  --green:#1D9E75;--green2:#9FE1CB;--green3:#0F6E56;
+  --white:#FFFFFF;--gray:#5F7A99;--gray2:#8FA5BC;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--navy);color:var(--white);overflow-x:hidden;line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 40px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(12px);background:rgba(12,26,46,0.9);border-bottom:0.5px solid rgba(29,158,117,0.1)}
+.logo{font-family:var(--serif);font-size:20px;color:var(--white);text-decoration:none}
+.logo span{color:var(--green)}
+.nav-btn{background:var(--green);color:var(--navy);padding:9px 22px;border-radius:100px;font-size:13px;font-weight:500;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.nav-btn:hover{background:var(--green2);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:140px 24px 100px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(29,58,110,0.12) 1px,transparent 1px),linear-gradient(90deg,rgba(29,58,110,0.12) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-glow{position:absolute;top:25%;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(29,158,117,0.1) 0%,transparent 70%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(29,158,117,0.08);border:0.5px solid rgba(29,158,117,0.25);color:var(--green2);padding:8px 18px;border-radius:100px;font-size:13px;margin-bottom:28px;opacity:0;animation:fadeUp 0.7s 0.1s forwards}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{font-family:var(--serif);font-size:clamp(40px,6.5vw,84px);line-height:1.06;margin-bottom:8px;opacity:0;animation:fadeUp 0.7s 0.2s forwards}
+.hero h1 .green{color:var(--green)}
+.hero h1 .italic{font-style:italic}
+.hero-sub{font-size:clamp(15px,1.8vw,20px);color:var(--gray2);max-width:520px;margin:16px auto 12px;line-height:1.65;opacity:0;animation:fadeUp 0.7s 0.3s forwards}
+.hero-price{font-size:13px;color:var(--gray);margin-bottom:36px;opacity:0;animation:fadeUp 0.7s 0.35s forwards}
+.hero-price strong{color:var(--green2);font-weight:500}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 0.7s 0.4s forwards}
+.btn-main{background:var(--green);color:var(--navy);padding:15px 36px;border-radius:100px;font-size:15px;font-weight:500;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;animation:glow 3s 2s infinite}
+.btn-main:hover{background:var(--green2);transform:translateY(-2px)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(29,158,117,0.3)}60%{box-shadow:0 0 0 14px rgba(29,158,117,0)}}
+.btn-ghost{background:transparent;color:var(--gray2);padding:15px 28px;border-radius:100px;font-size:15px;border:0.5px solid rgba(143,165,188,0.3);cursor:pointer;text-decoration:none;transition:all 0.2s}
+.btn-ghost:hover{border-color:var(--gray2);color:var(--white)}
+
+/* PROBLEM */
+.section{padding:100px 24px;max-width:1100px;margin:0 auto}
+.section-tag{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+.section h2{font-family:var(--serif);font-size:clamp(32px,4vw,56px);line-height:1.1;margin-bottom:20px}
+.section h2 em{font-style:italic;color:var(--green2)}
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:48px}
+.problem-card{background:var(--navy2);border:0.5px solid rgba(29,58,110,0.6);border-radius:16px;padding:28px;transition:border-color 0.3s,transform 0.3s;position:relative;overflow:hidden}
+.problem-card:hover{border-color:rgba(29,158,117,0.3);transform:translateY(-3px)}
+.problem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:0;transition:opacity 0.3s}
+.problem-card:hover::before{opacity:1}
+.problem-num{font-family:var(--serif);font-size:48px;color:rgba(29,158,117,0.12);margin-bottom:12px;line-height:1}
+.problem-card h3{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+.problem-card p{font-size:14px;color:var(--gray2);line-height:1.6}
+
+/* STAT */
+.stat-section{background:var(--navy2);border-top:0.5px solid rgba(29,58,110,0.4);border-bottom:0.5px solid rgba(29,58,110,0.4);padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+.stat-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(29,158,117,0.06) 0%,transparent 60%);pointer-events:none}
+.stat-number{font-family:var(--serif);font-size:clamp(80px,14vw,160px);color:var(--white);line-height:1;margin-bottom:8px}
+.stat-number span{color:var(--green)}
+.stat-label{font-size:clamp(16px,2vw,22px);color:var(--gray2);max-width:600px;margin:0 auto 8px}
+.stat-sub{font-size:14px;color:var(--gray)}
+
+/* HOW IT WORKS */
+.how-section{padding:100px 24px}
+.how-inner{max-width:900px;margin:0 auto;text-align:center}
+.how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:60px;position:relative}
+.how-steps::before{content:'';position:absolute;top:32px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(29,158,117,0.3),rgba(29,158,117,0.3),transparent)}
+.how-step{padding:0 24px;text-align:center}
+.step-circle{width:64px;height:64px;border-radius:50%;background:rgba(29,158,117,0.1);border:0.5px solid rgba(29,158,117,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:var(--serif);font-size:24px;color:var(--green)}
+.how-step h3{font-family:var(--serif);font-size:22px;margin-bottom:8px}
+.how-step p{font-size:14px;color:var(--gray2);line-height:1.6}
+
+/* PEER HOOK */
+.hook-section{padding:80px 24px;background:var(--navy2);border-top:0.5px solid rgba(29,58,110,0.4);border-bottom:0.5px solid rgba(29,58,110,0.4)}
+.hook-inner{max-width:760px;margin:0 auto;text-align:center}
+.hook-inner h2{font-family:var(--serif);font-size:clamp(28px,4vw,48px);margin-bottom:12px}
+.hook-inner p{color:var(--gray2);margin-bottom:32px;font-size:16px}
+.income-selector{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
+.inc-btn{padding:10px 20px;border-radius:100px;border:0.5px solid rgba(143,165,188,0.3);background:transparent;color:var(--gray2);font-size:13px;font-family:var(--sans);cursor:pointer;transition:all 0.2s}
+.inc-btn.active{background:rgba(29,158,117,0.15);border-color:var(--green);color:var(--white)}
+.peer-reveal{background:var(--navy);border:0.5px solid rgba(29,58,110,0.6);border-radius:16px;padding:28px;display:none;text-align:left}
+.peer-reveal.show{display:block;animation:fadeUp 0.4s forwards}
+.peer-headline{font-family:var(--serif);font-size:20px;color:var(--white);margin-bottom:6px}
+.peer-body{font-size:13px;color:var(--gray2);margin-bottom:20px;line-height:1.6}
+.peer-row{display:flex;align-items:center;gap:10px;font-size:12px;margin-bottom:10px}
+.peer-label{width:100px;color:var(--gray2);flex-shrink:0}
+.peer-track{flex:1;height:6px;background:rgba(29,58,110,0.4);border-radius:3px;overflow:hidden}
+.peer-fill{height:100%;border-radius:3px;width:0;transition:width 0.8s ease}
+.peer-amt{width:56px;text-align:right;font-weight:500;flex-shrink:0}
+.peer-you{font-size:12px;color:var(--green2);margin-top:12px;padding-top:12px;border-top:0.5px solid rgba(29,58,110,0.4)}
+
+/* FINAL CTA */
+.cta-section{padding:120px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(29,158,117,0.07) 0%,transparent 65%);pointer-events:none}
+.cta-section h2{font-family:var(--serif);font-size:clamp(36px,5vw,68px);margin-bottom:16px;line-height:1.1}
+.cta-section h2 em{font-style:italic;color:var(--green)}
+.cta-section p{font-size:18px;color:var(--gray2);margin-bottom:32px}
+
+/* FORM PAGE */
+.form-page{display:none;min-height:100vh;padding:100px 24px 60px}
+.form-page.active{display:block}
+.form-inner{max-width:720px;margin:0 auto}
+.form-back{display:inline-flex;align-items:center;gap:6px;color:var(--gray2);font-size:13px;cursor:pointer;margin-bottom:32px;background:none;border:none;font-family:var(--sans);transition:color 0.2s}
+.form-back:hover{color:var(--white)}
+.form-title{font-family:var(--serif);font-size:clamp(28px,4vw,42px);margin-bottom:8px}
+.form-subtitle{font-size:15px;color:var(--gray2);margin-bottom:32px;line-height:1.6}
+.tally-wrapper{border-radius:16px;overflow:hidden;min-height:600px;padding:0}
+.tally-wrapper iframe{width:100%;border:none;min-height:800px;display:block}
+
+
+
+
+/* FOOTER */
+footer{padding:32px 40px;border-top:0.5px solid rgba(29,58,110,0.4);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-logo{font-family:var(--serif);font-size:16px}
+.footer-logo span{color:var(--green)}
+.footer-right{font-size:12px;color:var(--gray)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:640px){
+  nav{padding:16px 20px}
+  .how-steps::before{display:none}
+  footer{padding:24px 20px;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo" onclick="showHome();return false"><span>S</span>tackd</a>
+  <button class="nav-btn" onclick="showForm()">Get Stackd →</button>
+</nav>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div id="home-page">
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-tag">
+    <div class="tag-dot"></div>
+    Early access — 500 spots only
+  </div>
+  <h1>High salary.<br><span class="green italic">Low net worth.</span><br>Sound familiar?</h1>
+  <p class="hero-sub">Stackd tracks your complete financial picture and tells you exactly what to do next — no product pushing, no commissions.</p>
+  <p class="hero-price">Personal AI wealth management · <strong>₹299/month</strong> · The kind HNIs pay lakhs for</p>
+  <div class="hero-btns">
+    <button class="btn-main" onclick="showForm()">Get Stackd →</button>
+    <a href="#how" class="btn-ghost">See how it works</a>
+  </div>
+</section>
+
+<div class="section reveal">
+  <div class="section-tag">The problem</div>
+  <h2>You're doing everything right.<br><em>But are you building wealth?</em></h2>
+  <p style="color:var(--gray2);font-size:16px;max-width:560px">SIPs running. EMI going. Savings somewhere. But no single view of whether it's all adding up to actual wealth.</p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-num">01</div>
+      <h3>No single view</h3>
+      <p>Your money is scattered across 4–6 places. Nobody has shown you the complete picture — net worth, assets, liabilities — in one place.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">02</div>
+      <h3>Advice that sells</h3>
+      <p>Your bank RM earns when you buy. Your CA appears once a year. Nobody gives you conflict-free, personalised strategy.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">03</div>
+      <h3>No next step</h3>
+      <p>You know you should invest more, pay off debt faster, plan better. But nobody tells you what to do first, in your specific situation.</p>
+    </div>
+  </div>
+</div>
+
+<div class="stat-section reveal">
+  <div class="section-tag" style="margin-bottom:12px">The reality</div>
+  <div class="stat-number"><span id="stat-counter">0</span>%</div>
+  <p class="stat-label">of Indian professionals earning above ₹10L have no idea if their net worth grew or shrank last year</p>
+  <p class="stat-sub">They have SIPs. EMIs. Savings. But no single view.</p>
+</div>
+
+<div class="how-section reveal" id="how">
+  <div class="how-inner">
+    <div class="section-tag" style="text-align:center">How it works</div>
+    <h2 style="font-family:var(--serif);font-size:clamp(32px,4vw,52px);line-height:1.1;margin-bottom:12px;text-align:center">Three steps to financial clarity</h2>
+    <p style="color:var(--gray2);font-size:16px;text-align:center">Not just tracking. A complete system.</p>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-circle">1</div>
+        <h3>Know it</h3>
+        <p>See your complete net worth — savings, investments, property equity minus all loans — in one clear view.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-circle">2</div>
+        <h3>Understand it</h3>
+        <p>See exactly where you stand. Identify what's working and what's silently leaking wealth.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-circle">3</div>
+        <h3>Grow it</h3>
+        <p>Get a personalised AI strategy — what to do this month, in what order, specific to your situation.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hook-section reveal">
+  <div class="hook-inner">
+    <div class="section-tag">See where you stand</div>
+    <h2>How does your income band<br>typically build wealth?</h2>
+    <p>Select your income to see what peers in your bracket typically have by 32</p>
+    <div class="income-selector">
+      <button class="inc-btn" onclick="showPeer(this,'8-15')">₹8L – ₹15L</button>
+      <button class="inc-btn" onclick="showPeer(this,'15-25')">₹15L – ₹25L</button>
+      <button class="inc-btn" onclick="showPeer(this,'25-50')">₹25L – ₹50L</button>
+      <button class="inc-btn" onclick="showPeer(this,'50+')">₹50L+</button>
+    </div>
+    <div class="peer-reveal" id="peer-reveal">
+      <div class="peer-headline" id="peer-headline"></div>
+      <div class="peer-body" id="peer-body"></div>
+      <div id="peer-bars"></div>
+      <div class="peer-you" id="peer-you"></div>
+    </div>
+  </div>
+</div>
+
+<section class="cta-section reveal">
+  <div class="section-tag">Early access</div>
+  <h2>The wealth manager<br><em>India's middle class</em><br>never had access to.</h2>
+  <p>Track. Understand. Grow. Personalised to your situation.</p>
+  <button class="btn-main" onclick="showForm()">Get Stackd — ₹299/month →</button>
+  <p style="font-size:12px;color:var(--gray);margin-top:16px">500 spots · No credit card required · Cancel anytime</p>
+</section>
+
+<footer>
+  <div class="footer-logo"><span>S</span>tackd</div>
+  <div class="footer-right">© 2026 Stackd · getstackd.in · getstackdapp@gmail.com</div>
+</footer>
+
+</div><!-- /home-page -->
+
+<!-- ═══ FORM PAGE ═══ -->
+<div id="form-page" class="form-page">
+  <div class="form-inner">
+    <button class="form-back" onclick="showHome()">← Back to home</button>
+    <div class="tally-wrapper">
+      <iframe
+        data-tally-src="https://tally.so/embed/WOlYkN?alignLeft=1&hideTitle=1&dynamicHeight=1&autoScroll=0"
+        loading="lazy"
+        width="100%"
+        height="800"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="Stackd Early Access Form"
+        style="padding:8px 16px"
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// Page navigation
+function showForm(){
+  document.getElementById('home-page').style.display='none';
+  document.getElementById('form-page').classList.add('active');
+  window.scrollTo(0,0);
+  // Load Tally embed script
+  if(!window.tallyLoaded){
+    var s=document.createElement('script');
+    s.src='https://tally.so/widgets/embed.js';
+    document.head.appendChild(s);
+    window.tallyLoaded=true;
+  }
+}
+function showHome(){
+  document.getElementById('home-page').style.display='block';
+  document.getElementById('form-page').classList.remove('active');
+  window.scrollTo(0,0);
+}
+
+// Scroll to top of form when Tally submits
+window.addEventListener('message', function(e) {
+  try {
+    var data = typeof e.data === 'string' ? e.data : JSON.stringify(e.data || '');
+    if (data.includes('Tally.FormSubmitted') || 
+        (typeof e.data === 'object' && e.data && e.data.event === 'Tally.FormSubmitted')) {
+      document.getElementById('form-page').scrollIntoView({behavior:'smooth', block:'start'});
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  } catch(err) {}
+});
+
+// Peer comparison
+const peerData={
+  '8-15':{h:'In your income band, most people save well but invest poorly.',b:'Professionals earning ₹8–15L typically keep 70% in FD or savings accounts — missing years of compounding. Median investment corpus at 32 is just ₹3.2L.',bars:[{l:'Savings / FD',pct:80,amt:'₹4.1L',c:'#378ADD'},{l:'Investments',pct:35,amt:'₹3.2L',c:'#1D9E75'},{l:'Property equity',pct:10,amt:'₹0',c:'#7F77DD'}],you:'With a plan, your net worth by 30 can be ₹18L instead of the median ₹8L.'},
+  '15-25':{h:"Your income band is India's most under-advised segment.",b:'Earning ₹15–25L puts you above 97% of India — but below private wealth manager thresholds. Most have 3–4 products with no strategy.',bars:[{l:'Savings / FD',pct:60,amt:'₹6.8L',c:'#378ADD'},{l:'Investments',pct:55,amt:'₹8.2L',c:'#1D9E75'},{l:'Property equity',pct:40,amt:'₹12L',c:'#7F77DD'}],you:'Median net worth at 33 in your band: ₹22L. Top quartile: ₹48L. Strategy is the difference.'},
+  '25-50':{h:'At your income, the gap between planned and unplanned is enormous.',b:'Professionals earning ₹25–50L with a written plan accumulate 2.3x more net worth by 40 than those without — same income, different strategy.',bars:[{l:'Savings / FD',pct:50,amt:'₹12L',c:'#378ADD'},{l:'Investments',pct:70,amt:'₹22L',c:'#1D9E75'},{l:'Property equity',pct:65,amt:'₹35L',c:'#7F77DD'}],you:'Top-quartile peers at ₹30L income have ₹80L+ net worth by 35. Most have ₹30L. The plan is everything.'},
+  '50+':{h:'High income alone does not build wealth — allocation does.',b:'₹50L+ earners have the most complex tax situations but often the least structured plan. Tax optimisation alone can unlock ₹4–8L/year that most miss.',bars:[{l:'Savings / FD',pct:40,amt:'₹18L',c:'#378ADD'},{l:'Investments',pct:80,amt:'₹45L',c:'#1D9E75'},{l:'Property equity',pct:90,amt:'₹80L',c:'#7F77DD'}],you:'At your income, optimised asset allocation can compound to ₹5Cr+ by retirement. Most fall short by 40%.'}
+};
+function showPeer(btn,band){
+  document.querySelectorAll('.inc-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const d=peerData[band];
+  document.getElementById('peer-headline').textContent=d.h;
+  document.getElementById('peer-body').textContent=d.b;
+  const max=Math.max(...d.bars.map(b=>b.pct));
+  document.getElementById('peer-bars').innerHTML=d.bars.map(b=>`
+    <div class="peer-row">
+      <span class="peer-label">${b.l}</span>
+      <div class="peer-track"><div class="peer-fill" style="background:${b.c}" data-pct="${Math.round(b.pct/max*100)}"></div></div>
+      <span class="peer-amt" style="color:${b.c}">${b.amt}</span>
+    </div>`).join('');
+  document.getElementById('peer-you').textContent=d.you;
+  const reveal=document.getElementById('peer-reveal');
+  reveal.classList.add('show');
+  setTimeout(()=>{
+    reveal.querySelectorAll('.peer-fill').forEach(el=>{
+      el.style.width=el.dataset.pct+'%';
+    });
+  },100);
+}
+
+// Stat counter
+function animateCounter(el,target,duration){
+  let startTime=null;
+  function step(ts){
+    if(!startTime) startTime=ts;
+    const progress=Math.min((ts-startTime)/duration,1);
+    el.textContent=Math.floor(progress*target);
+    if(progress<1) requestAnimationFrame(step);
+    else el.textContent=target;
+  }
+  requestAnimationFrame(step);
+}
+
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      const counter=e.target.querySelector('#stat-counter');
+      if(counter) animateCounter(counter,73,1400);
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+</script>
+</body>
+</html>
